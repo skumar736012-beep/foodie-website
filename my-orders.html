@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foodie | My Orders</title>
+  <link rel="stylesheet" href="/src/style.css">
+
+  <style>
+    .orders-page {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+
+    .orders-page h1 {
+      margin-bottom: 10px;
+    }
+
+    .order-card {
+      background: white;
+      padding: 22px;
+      margin: 22px 0;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+
+    .order-card p {
+      margin: 10px 0;
+    }
+
+    .order-status {
+      color: #25864b;
+      font-weight: bold;
+    }
+
+    .order-foods {
+      padding: 12px;
+      background: #fff8ef;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+
+    .orders-home {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 22px;
+      background: #f47b20;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="navbar">
+    <a href="/" class="logo">Foodie<span>.</span></a>
+    <a href="/" class="nav-links">← Back to Home</a>
+  </header>
+
+  <main class="orders-page">
+    <h1>My Orders 📦</h1>
+    <p>Here you can see your previous orders.</p>
+
+    <div id="orders-list"></div>
+
+    <a href="/" class="orders-home">Order More Food</a>
+  </main>
+
+  <script>
+    const orders = JSON.parse(localStorage.getItem('foodieOrders')) || []
+    const ordersList = document.querySelector('#orders-list')
+
+    if (orders.length === 0) {
+      ordersList.innerHTML = '<p>You have no previous orders yet.</p>'
+    } else {
+      ordersList.innerHTML = orders.map(order => `
+        <div class="order-card">
+          <h2>Order #${order.id}</h2>
+          <p><strong>Customer:</strong> ${order.name}</p>
+          <p><strong>Mobile:</strong> ${order.phone}</p>
+          <p><strong>Address:</strong> ${order.address}</p>
+          <p><strong>Total:</strong> ₹${order.total}</p>
+          <p class="order-status">Status: ${order.status || 'Confirmed'}</p>
+          <div class="order-foods">
+            <strong>Food Items:</strong>
+            ${(order.items || []).map(item =>
+              `<p>${item.name} × ${item.quantity}</p>`
+            ).join('')}
+          </div>
+        </div>
+      `).join('')
+    }
+  </script>
+
+</body>
+</html>
