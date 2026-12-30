@@ -5,7 +5,10 @@ A modern, responsive food ordering website built using JavaScript, HTML, CSS and
 ## 🌐 Live Demo
 
 [Visit Foodie Website](https://foodie-website-ochre.vercel.app)
+ 
+## 📸 Website Preview
 
+![Foodie Website Homepage](screenshots/homepage.png)
 ## ✨ Features
 
 - Browse food items across different categories.
